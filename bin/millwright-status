@@ -1,0 +1,18 @@
+#!/usr/bin/env php
+<?php
+/*
+ * Whether a Millwright update is running, without booting Flarum: run it from
+ * the forum's folder (vendor/bin/millwright-status) before composer or anything
+ * else touches vendor/. Answers even when the forum cannot boot.
+ *
+ * Exit status: 0 no update running, 1 running, 2 stopped while swapping files
+ * (load any page of the forum to finish it). See Run\Status.
+ */
+$autoload = $GLOBALS['_composer_autoload_path'] ?? getcwd().'/vendor/autoload.php';
+require $autoload;
+
+$vendor = (string) array_key_first(Composer\Autoload\ClassLoader::getRegisteredLoaders());
+$status = ErnestDefoe\Millwright\Run\Status::of(dirname($vendor).'/storage', $vendor);
+
+echo implode(PHP_EOL, $status['lines']), PHP_EOL;
+exit($status['code']);
