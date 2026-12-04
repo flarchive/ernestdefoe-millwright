@@ -1,0 +1,80 @@
+{
+    "name": "ernestdefoe/millwright",
+    "description": "Install, update and roll back Flarum extensions and Flarum itself, on any host including shared hosting. Nothing is deleted; every step is a checkpoint, so an interrupted update loses progress, never your site.",
+    "keywords": [
+        "flarum",
+        "flarum-extension",
+        "composer",
+        "updates",
+        "rollback"
+    ],
+    "type": "flarum-extension",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "ernestdefoe",
+            "email": "ernestdefoe@gmail.com"
+        }
+    ],
+    "homepage": "https://github.com/ernestdefoe/millwright",
+    "support": {
+        "issues": "https://github.com/ernestdefoe/millwright/issues",
+        "source": "https://github.com/ernestdefoe/millwright"
+    },
+    "require": {
+        "php": "^8.3",
+        "flarum/core": "^2.0",
+        "composer/composer": "^2.7"
+    },
+    "require-dev": {
+        "flarum/phpstan": "^2.0@rc",
+        "flarum/testing": "^2.0",
+        "phpunit/phpunit": "^11.0 || ^12.5"
+    },
+    "autoload": {
+        "psr-4": {
+            "ErnestDefoe\\Millwright\\": "src/"
+        },
+        "files": [
+            "bootstrap/web-reset.php"
+        ]
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "ErnestDefoe\\Millwright\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "test": [
+            "@test:unit"
+        ],
+        "test:unit": "phpunit",
+        "test:setup": "@php tests/integration/setup.php",
+        "analyse:phpstan": "phpstan analyse"
+    },
+    "scripts-descriptions": {
+        "test": "Runs all tests.",
+        "test:unit": "Runs the unit tests.",
+        "test:setup": "Sets up a database for the integration environment.",
+        "analyse:phpstan": "Runs static analysis."
+    },
+    "config": {
+        "sort-packages": true
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true,
+    "bin": [
+        "bin/millwright-status"
+    ],
+    "extra": {
+        "flarum-extension": {
+            "title": "Millwright",
+            "category": "feature",
+            "icon": {
+                "name": "fas fa-screwdriver-wrench",
+                "backgroundColor": "#b0561f",
+                "color": "#fff"
+            }
+        }
+    }
+}
