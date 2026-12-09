@@ -1,0 +1,34 @@
+<?php
+
+/*
+ * The guard as a web request runs it after a swap was killed while flarum/core
+ * was out of vendor/: Composer's map points `Flarum\` at the absent package.
+ * Only Composer itself is faked (the test tree is not a Composer project).
+ *
+ * argv: <vendorDir>. Prints what Unfinished::respond() answered.
+ */
+$loader = require is_file(__DIR__.'/../../vendor/autoload.php') ? __DIR__.'/../../vendor/autoload.php' : __DIR__.'/../../../../vendor/autoload.php';
+
+use ErnestDefoe\Millwright\Host\EarlyTranslator;
+use ErnestDefoe\Millwright\Run\Unfinished;
+use ErnestDefoe\Millwright\Work\ComposerRunner;
+
+$vendor = $argv[1];
+$loader->setPsr4('Flarum\\', [$vendor.'/flarum/core/src']);
+
+echo Unfinished::respond($vendor, [], fn (array $marker) => new class(EarlyTranslator::make(), $vendor, $marker['storage'], $marker['run']) extends Unfinished {
+    protected function composer(string $base): ComposerRunner
+    {
+        return new class($this->translator, $base) extends ComposerRunner {
+            public function inProcess(): bool
+            {
+                return false;
+            }
+
+            public function run(array $args, int $timeout = 600): array
+            {
+                return ['code' => 0, 'output' => 'Nothing to install, update or remove'];
+            }
+        };
+    }
+});
